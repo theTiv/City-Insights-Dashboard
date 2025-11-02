@@ -1,0 +1,54 @@
+@reference "tailwindcss";
+
+/* --- Design tokens --- */
+:root {
+  --brand: #2563eb;
+
+  /* light */
+  --bg:    #f8fafc;   /* page background */
+  --panel: #ffffff;   /* cards/panels/sidebar */
+  --text:  #0f172a;   /* body text */
+  --muted: #e2e8f0;   /* borders/grid lines */
+  --accent: #2563eb;
+  --accent-soft: rgba(96,165,250,.12);
+}
+
+html.dark {
+  --bg:    #0b1220;
+  --panel: #0f172a;
+  --text:  #e2e8f0;
+  --muted: #243445;
+  --accent: #60a5fa; /* lighter in dark */
+  --accent-soft: rgba(96,165,250,.28);
+}
+
+/* Global */
+html, body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Your existing bits */
+$brand: #2563eb;
+
+.page {
+  padding: 1.5rem;
+  h1 { color: $brand; }
+  .btn { @apply px-4 py-2 rounded-lg text-white bg-blue-600 hover:bg-blue-700; }
+}
+
+/* Recharts: axis tick text colour (light + dark) */
+.recharts-cartesian-axis-tick-value,
+.recharts-cartesian-axis-tick text,
+.recharts-xAxis .recharts-cartesian-axis-tick text,
+.recharts-yAxis .recharts-cartesian-axis-tick text {
+  fill: var(--text) !important;
+  opacity: .9;
+}
+.recharts-cartesian-axis-tick line { stroke: var(--muted) !important; }
+
+/* Axis tick readability in dark mode */
+html.dark .recharts-cartesian-axis-tick-value {
+  fill: var(--text) !important;
+  opacity: .9;
+}

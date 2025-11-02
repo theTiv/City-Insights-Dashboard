@@ -1,0 +1,12 @@
+{
+  "name": "city-insights",
+  "private": true,
+  "scripts": {
+    "api": "uvicorn apps.api.main:app --reload --port 8000",
+    "web": "pnpm --filter ./apps/web dev",
+    "dev": "concurrently \"pnpm api\" \"pnpm --filter ./apps/web dev\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
